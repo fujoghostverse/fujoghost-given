@@ -1027,3 +1027,17 @@ nextBtn.addEventListener("click", () => {
         finishMainQuestions();
     }
 });
+document.addEventListener("DOMContentLoaded", () => {
+    const browserWarning = document.getElementById("browser-warning");
+
+    if (!browserWarning) return;
+
+    const userAgent = navigator.userAgent || "";
+
+    const isInstagram = /Instagram/i.test(userAgent);
+    const isTikTok = /TikTok|BytedanceWebview/i.test(userAgent);
+
+    if (isInstagram || isTikTok) {
+        browserWarning.hidden = false;
+    }
+});
