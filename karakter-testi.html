@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hangi Given Karakterisin? — FUJOGHOST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-sky">
+    <div class="poster-shell sky-shell">
+        <header class="top-bar">
+            <div class="brand-lockup">
+                <span class="brand-mark">FUJOGHOST</span>
+                <span class="brand-divider">/</span>
+                <span class="brand-sub">HAYRAN PROJESİ</span>
+            </div>
+            <div class="top-right-group">
+                <div class="wave-bars" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span class="edition-badge">GIVEN TESTLERİ · 01</span>
+            </div>
+        </header>
+
+        <!-- KARAKTER TESTİ GİRİŞ EKRANI -->
+        <main id="intro-screen" class="screen">
+            <section class="sky-intro-card">
+                <p class="hero-kicker">GIVEN · KARAKTER TESTİ</p>
+                <h1 class="hero-title">Hangi Given Karakterisin?</h1>
+                <p class="hero-subtitle">
+                    Dört farklı bölümde 16 soruyu yanıtla; günlük ritmin, üretme biçimin, bağ kurma şeklin ve geceye açılan alanın seni sekiz karakterden hangisine yaklaştırıyor birlikte görelim.
+                </p>
+
+                <figure class="sky-banner-figure">
+                    <img
+                        src="assets/given-characters-group.jpg"
+                        alt="Given karakterlerinin toplu yer aldığı yatay sahne görseli"
+                        class="sky-banner-img"
+                    />
+                    <figcaption class="sky-banner-caption">
+                        <span>8 KARAKTER</span>
+                        <span>·</span>
+                        <span>4 BÖLÜM · 16 SORU</span>
+                    </figcaption>
+                </figure>
+
+                <div class="sky-chapters-grid">
+                    <div class="sky-chapter-box">
+                        <span class="sky-step-num">I</span>
+                        <div>
+                            <strong>Günlük Hayat</strong>
+                            <p>Sosyal ortam, aksilikler ve doğal tepkiler</p>
+                        </div>
+                    </div>
+                    <div class="sky-chapter-box">
+                        <span class="sky-step-num">II</span>
+                        <div>
+                            <strong>Müzik ve Yaratıcılık</strong>
+                            <p>Üretim tarzı, ilham ve müzik dili</p>
+                        </div>
+                    </div>
+                    <div class="sky-chapter-box">
+                        <span class="sky-step-num">III</span>
+                        <div>
+                            <strong>İlişkiler ve Kararlar</strong>
+                            <p>Yakınlık, güven ve karar alma biçimi</p>
+                        </div>
+                    </div>
+                    <div class="sky-chapter-box">
+                        <span class="sky-step-num">IV</span>
+                        <div>
+                            <strong>Gece ve Özgür Zaman</strong>
+                            <p>İç dünya, sessizlik ve özgür alan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-actions hero-actions--aligned">
+                    <button id="start-btn" type="button" class="btn btn-primary btn-fixed">TESTE BAŞLA</button>
+                    <a href="index.html" class="btn btn-secondary btn-fixed">ANA SAYFAYA DÖN</a>
+                </div>
+            </section>
+        </main>
+
+        <!-- KARAKTER TESTİ SORU EKRANI -->
+        <section id="quiz-screen" class="screen" hidden>
+            <div class="quiz-card sky-card">
+                <div class="quiz-header">
+                    <span id="chapter-badge" class="section-pill">BÖLÜM I — GÜNLÜK HAYAT</span>
+                    <div class="quiz-header-right">
+                        <span id="step-counter" class="question-counter">Soru 1 / 16</span>
+                        <a href="index.html" class="btn btn-ghost btn-sm">ANA SAYFA</a>
+                    </div>
+                </div>
+
+                <!-- Üç Renkli Gitar Teli İlerleme Çubuğu -->
+                <div class="string-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div id="progress-fill" class="string-progress-fill" style="width: 0%;"></div>
+                </div>
+
+                <div id="question-anim-wrap" class="question-anim-wrap">
+                    <h2 id="question-title" class="question-text"></h2>
+                    <p id="question-subtitle" class="question-subtitle" hidden></p>
+                    <div id="options-container" class="options-list" role="radiogroup"></div>
+                </div>
+
+                <div class="quiz-nav quiz-nav--split">
+                    <button id="back-btn" type="button" class="btn btn-ghost">GERİ</button>
+                    <button id="next-btn" type="button" class="btn btn-primary" disabled>İLERİ</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- KARAKTER TESTİ SONUÇ EKRANI -->
+        <section id="result-screen" class="screen" hidden>
+            <div class="result-card sky-card">
+                <div id="capture-result-card" class="capture-result-card">
+                    <div class="result-top">
+                        <span class="result-kicker">GIVEN · KARAKTER SONUCU</span>
+                        <span id="result-role-tag" class="section-pill"></span>
+                    </div>
+
+                    <div class="photocard-layout">
+                        <div class="photocard-frame">
+                            <img
+                                id="result-image"
+                                src="assets/characters/mafuyu.jpg"
+                                alt="Karakter portre görseli"
+                                class="photocard-img"
+                            />
+                            <span class="photocard-tag">GIVEN ARCHIVE</span>
+                        </div>
+
+                        <div class="photocard-details">
+                            <h2 id="result-name" class="result-name"></h2>
+                            <p id="result-slogan" class="result-slogan"></p>
+                            <blockquote id="result-quote" class="wiki-quote-box"></blockquote>
+                        </div>
+                    </div>
+
+                    <div class="explanation-box">
+                        <h3 id="why-heading" class="why-heading"></h3>
+                        <p id="result-narrative" class="result-narrative"></p>
+                    </div>
+
+                    <div class="breakdown-box">
+                        <h3 class="breakdown-title">BÖLÜM EĞİLİMLERİN</h3>
+                        <div id="chapter-breakdown" class="chapter-breakdown"></div>
+                    </div>
+                </div>
+
+                <p id="share-feedback" class="share-feedback" aria-live="polite"></p>
+
+                <div class="result-actions">
+                    <button id="share-btn" type="button" class="btn btn-primary">SONUCU PAYLAŞ</button>
+                    <button id="retry-btn" type="button" class="btn btn-ghost">YENİDEN ÇÖZ</button>
+                    <a href="index.html" class="btn btn-secondary">ANA SAYFAYA DÖN</a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="poster-footer">
+            <span>FUJOGHOST · RESMİ OLMAYAN HAYRAN PROJESİ</span>
+            <span>GIVEN · 2026</span>
+        </footer>
+    </div>
+
+    <script src="character.js"></script>
+</body>
+</html>

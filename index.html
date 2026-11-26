@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GIVEN NIGHT — FUJOGHOST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body id="page-body" class="theme-night">
+    <div class="poster-shell">
+        <header class="top-bar">
+            <div class="brand-lockup">
+                <span class="brand-mark">FUJOGHOST</span>
+                <span class="brand-divider">/</span>
+                <span class="brand-sub">HAYRAN PROJESİ</span>
+            </div>
+            <div class="top-right-group">
+                <div class="wave-bars" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span class="edition-badge">GIVEN TESTLERİ · 01</span>
+            </div>
+        </header>
+
+        <!-- ANA SAYFA (theme-night) -->
+        <main id="home-section" class="screen">
+            <section class="hero-layout">
+                <div class="hero-content">
+                    <p class="hero-kicker">MÜZİK BİZİ BİRBİRİMİZE BAĞLASIN</p>
+                    <h1 class="hero-title">GIVEN NIGHT</h1>
+                    <p class="hero-subtitle">
+                        Bir hikâye, birkaç nota ve hiç unutulmayan şarkılar. İster 15 soruluk bilgi yarışmasıyla bilgini sına, ister Hangi Given Karakterisin? testiyle kendi ruhuna en yakın karakteri bul.
+                    </p>
+
+                    <div class="hero-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">BİLGİ TESTİ</span>
+                            <span class="meta-value">15 Soru</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">KARAKTER TESTİ</span>
+                            <span class="meta-value">16 Soru (4 Bölüm)</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">EVREN</span>
+                            <span class="meta-value">Given</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-actions hero-actions--aligned">
+                        <button id="start-quiz-btn" type="button" class="btn btn-primary btn-fixed">
+                            GIVEN QUIZ’İ BAŞLAT
+                        </button>
+                        <a href="karakter-testi.html" class="btn btn-secondary btn-fixed">
+                            HANGİ GIVEN KARAKTERİSİN?
+                        </a>
+                    </div>
+                </div>
+
+                <figure class="poster-artwork">
+                    <img
+                        src="assets/given-poster.jpg"
+                        alt="Given grubu ve kırmızı gitar afiş görseli"
+                        class="poster-img"
+                    />
+                    <figcaption class="poster-caption">
+                        <span>FUJOGHOST</span>
+                        <span>·</span>
+                        <span>GIVEN</span>
+                    </figcaption>
+                </figure>
+            </section>
+        </main>
+
+        <!-- QUIZ EKRANI (theme-studio aktifleşir) -->
+        <section id="quiz-section" class="screen" hidden>
+            <div class="quiz-card studio-card">
+                <div class="quiz-header">
+                    <span id="section-label" class="section-pill">KOLAY — ISINMA (1–4)</span>
+                    <div class="quiz-header-right">
+                        <span id="question-counter" class="question-counter">Soru 1 / 15</span>
+                        <button id="exit-quiz-btn" type="button" class="btn btn-ghost btn-sm">
+                            ANA SAYFA
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Gitar Teli İnceliğinde İlerleme Çubuğu -->
+                <div class="string-progress-track" aria-hidden="true">
+                    <div id="progress-fill" class="string-progress-fill"></div>
+                </div>
+
+                <p class="quiz-kicker">GIVEN BİLGİ YARIŞMASI</p>
+                <h2 id="question-text" class="question-text"></h2>
+
+                <div id="options-list" class="options-list" role="radiogroup"></div>
+
+                <div class="quiz-nav quiz-nav--split">
+                    <button id="prev-btn" type="button" class="btn btn-ghost">ÖNCEKİ</button>
+                    <button id="next-btn" type="button" class="btn btn-primary" disabled>SONRAKİ SORU</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZ SONUÇ EKRANI -->
+        <section id="result-section" class="screen" hidden>
+            <div class="result-card studio-card">
+                <div class="result-top">
+                    <span class="result-kicker">GIVEN QUIZ · SONUÇ</span>
+                    <div id="score-badge" class="score-badge">0 / 15</div>
+                </div>
+
+                <h2 id="result-rank" class="result-rank"></h2>
+                <p id="result-summary" class="result-summary"></p>
+
+                <details class="review-box">
+                    <summary class="review-toggle">Cevaplarımı İncele</summary>
+                    <div id="answer-review-list" class="answer-review-list"></div>
+                </details>
+
+                <div class="result-actions">
+                    <button id="restart-btn" type="button" class="btn btn-primary">YENİDEN ÇÖZ</button>
+                    <button id="home-btn" type="button" class="btn btn-secondary">ANA SAYFAYA DÖN</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="poster-footer">
+            <span>FUJOGHOST · RESMİ OLMAYAN HAYRAN PROJESİ</span>
+            <span>GIVEN · 2026</span>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
