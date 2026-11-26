@@ -557,13 +557,28 @@ function buildPersonalizedNarrative(charKey, charChapterScores) {
 }
 
 function renderResult(winnerKey, byChapter) {
-    const profile = CHARACTERS[winnerKey] || CHARACTERS.mafuyu;
+    const profile = CHARACTERS[winnerKey];
+
+    if (!profile) {
+        console.error("Geçersiz karakter sonucu:", winnerKey);
+        return;
+    }
+
     const scoresForWinner = byChapter[winnerKey] || {
         everyday: 0,
         soundtrack: 0,
         connections: 0,
         afterHours: 0
     };
+
+    updateWireProgress(preparedQuestions.length);
+
+    resultImage.hidden = true;
+    resultImage.alt = `${profile.name} görseli`;
+    resultImage.src = profile.image;
+    resultImage.hidden = false;
+
+    // Fonksiyonun geri kalanını değiştirme.
 
     updateWireProgress(preparedQuestions.length);
 
