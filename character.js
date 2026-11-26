@@ -350,6 +350,7 @@ let tiedCandidates = [];
 let tieOptions = [];
 let selectedTieCharacter = null;
 let lastComputedResult = null;
+let resultRenderToken = 0;
 
 // DOM Elemanları
 const introScreen = document.getElementById("intro-screen");
@@ -564,6 +565,7 @@ function renderResult(winnerKey, byChapter) {
         return;
     }
 
+    const activeToken = ++resultRenderToken;
     const scoresForWinner = byChapter[winnerKey] || {
         everyday: 0,
         soundtrack: 0,
@@ -573,17 +575,7 @@ function renderResult(winnerKey, byChapter) {
 
     updateWireProgress(preparedQuestions.length);
 
-    resultImage.hidden = true;
-    resultImage.alt = `${profile.name} görseli`;
-    resultImage.src = profile.image;
-    resultImage.hidden = false;
-
-    // Fonksiyonun geri kalanını değiştirme.
-
-    updateWireProgress(preparedQuestions.length);
-
-    resultImage.src = profile.image;
-    resultImage.alt = `${profile.name} görseli`;
+    // Tüm metin ve bölüm alanlarını önce asıl kazanan karaktere göre güncelle
     resultRoleTag.textContent = profile.roleTag;
     resultName.textContent = profile.name;
     resultSlogan.textContent = `“${profile.slogan}”`;
@@ -622,6 +614,34 @@ function renderResult(winnerKey, byChapter) {
         scores: scoresForWinner
     };
 
+    // Görseli eski karakterle çakışmadan, yalnızca aktif sonuca ait görsel hazır olunca göster
+    let fallbackAttempted = false;
+    resultImage.onload = null;
+    resultImage.onerror = null;
+    resultImage.hidden = true;
+    resultImage.alt = `${profile.name} görseli`;
+
+    resultImage.onload = () => {
+        if (activeToken !== resultRenderToken) return;
+        resultImage.hidden = false;
+    };
+
+    resultImage.onerror = () => {
+        if (activeToken !== resultRenderToken) return;
+        if (!fallbackAttempted) {
+            fallbackAttempted = true;
+            resultImage.alt = "Given karakterleri";
+            resultImage.src = "assets/given-characters-group.jpg";
+        } else {
+            resultImage.hidden = true;
+        }
+    };
+
+    resultImage.src = profile.image;
+    if (resultImage.complete && resultImage.naturalWidth > 0) {
+        resultImage.hidden = false;
+    }
+
     shareFeedback.textContent = "";
     quizScreen.hidden = true;
     resultScreen.hidden = false;
@@ -649,6 +669,12 @@ function finishMainQuestions() {
 }
 
 function startQuiz() {
+    resultRenderToken += 1;
+    resultImage.onload = null;
+    resultImage.onerror = null;
+    resultImage.hidden = true;
+    resultImage.removeAttribute("src");
+
     preparedQuestions = buildShuffledQuestions();
     currentStep = 0;
     selectedMainAnswers = Array(preparedQuestions.length).fill(null);
@@ -1001,8 +1027,3 @@ nextBtn.addEventListener("click", () => {
         finishMainQuestions();
     }
 });
-
-resultImage.onerror = () => {
-    resultImage.src = "assets/given-characters-group.jpg";
-    resultImage.onerror = null;
-};
